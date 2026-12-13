@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лобби v4</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#1b1b2f;color:#fff;text-align:center}
+  #lobby{padding-top:60px}
+  input,button{font-size:1.1em;padding:10px 14px;margin:6px;border-radius:8px;border:0}
+  button{background:#6c5ce7;color:#fff;cursor:pointer}
+  canvas{display:none;background:#2d2d44;margin:10px auto;border-radius:12px;max-width:100%}
+  #status{margin-top:12px;min-height:24px;color:#ffeaa7}
+  #js{min-height:20px;color:#55efc4;font-size:.9em}
+  a{color:#a29bfe}
+</style>
+</head>
+<body>
+<div id="js">JavaScript не запущен (v4)</div>
+<div id="status">Страница загружена (v4)</div>
+<div id="lobby">
+  <h1>🚀 Лобби</h1>
+  <input id="name" placeholder="Твой ник" maxlength="12" autocomplete="off"><br>
+  <input id="room" placeholder="Код комнаты (например: abc)" maxlength="10" autocomplete="off"><br>
+  <button id="join" type="button">Зайти</button>
+  <p><a href="../../index.html">← Назад</a></p>
+</div>
+<canvas id="c" width="800" height="500"></canvas>
+
+<script>
+document.getElementById("js").textContent = "✅ JavaScript запущен (v4)";
+
+var FB = {
+  apiKey: "AIzaSyD2IxK_i1ST3YgFukthwfCYDsAmC8UQf6g",
+  authDomain: "among-73725.firebaseapp.com",
+  databaseURL: "https://among-73725-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "among-73725",
+  storageBucket: "among-73725.firebasestorage.app",
+  messagingSenderId: "306509071046",
+  appId: "1:306509071046:web:4fbb598766a8ba60308dc7"
+};
+
+function $(id) { return document.getElementById(id); }
+function say(t) { $("status").textContent = t; }
+
+window.addEventListener("error", function (e) { say("Ошибка: " + e.message); });
+window.addEventListener("unhandledrejection", function (e) {
+  say("Ошибка: " + ((e.reason && e.reason.message) || e.reason));
+});
+
+var colors = ["#e74c3c","#3498db","#2ecc71","#f1c40f","#e67e22","#9b59b6","#1abc9c","#fd79a8"];
+var myId = Math.random().toString(36).slice(2, 9);
+var canvas = $("c");
+var ctx = canvas.getContext("2d");
+var keys = {};
+var players = {};
+var sendMe = null;
+
+window.addEventListener("keydown", function (e) {
+  keys[e.code] = true;
+  if (e.code.indexOf("Arrow") === 0) e.preventDefault();
+});
+window.addEventListener("keyup", function (e) { keys[e.code] = false; });
+
+function startLoop(me) {
+  var lastSend = 0;
+  function loop(t) {
+    var dx = 0, dy = 0;
+    if (keys.ArrowLeft  || keys.KeyA) dx -= 3;
+    if (keys.ArrowRight || keys.KeyD) dx += 3;
+    if (keys.ArrowUp    || keys.KeyW) dy -= 3;
+    if (keys.ArrowDown  || keys.KeyS) dy += 3;
+    if (dx || dy) {
+      me.x = Math.max(20, Math.min(780, me.x + dx));
+      me.y = Math.max(20, Math.min(480, me.y + dy));
+      if (sendMe && t - lastSend > 50) { sendMe(me); lastSend = t; }
+    }
+    players[myId] = me;
+    ctx.clearRect(0, 0, 800, 500);
+    Object.keys(players).forEach(function (id) {
+      var p = players[id];
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "14px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(p.name, p.x, p.y - 28);
+    });
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+}
+
+$("join").addEventListener("click", function () {
+  var name = $("name").value.trim() || "Игрок";
+  var room = $("room").value.trim().toLowerCase() || "main";
+  var me = { name: name, x: 400, y: 250, color: colors[Math.floor(Math.random() * colors.length)] };
+
+  $("lobby").style.display = "none";
+  canvas.style.display = "block";
+  say("Подключаюсь к серверу...");
+  startLoop(me);
+
+  connect(room, me);
+});
+
+async function connect(room, me) {
+  try {
+    var A = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    var D = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+    var db = D.getDatabase(A.initializeApp(FB));
+    var myRef = D.ref(db, "rooms/" + room + "/players/" + myId);
+
+    await Promise.race([
+      D.set(myRef, me),
+      new Promise(function (_, rej) {
+        setTimeout(function () {
+          rej(new Error("Firebase не отвечает 8 секунд (база не создана или нет связи)"));
+        }, 8000);
+      })
+    ]);
+
+    D.onDisconnect(myRef).remove();
+    sendMe = function (m) { D.set(myRef, m); };
+    D.onValue(D.ref(db, "rooms/" + room + "/players"),
+      function (s) {
+        players = s.val() || {};
+        say("✅ Подключено. Игроков в комнате: " + Object.keys(players).length);
+      },
+      function (err) { say("Ошибка чтения: " + err.message); });
+  } catch (e) {
+    say("❌ " + (e.message || e));
+  }
+}
+</script>
+</body>
+</html>

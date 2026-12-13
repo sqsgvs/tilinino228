@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кликер</title>
+</head>
+<body style="text-align:center; font-family:sans-serif; margin-top:80px">
+  <h1 id="n">0</h1>
+  <button id="b" style="font-size:2em; padding:20px 40px">Жми!</button>
+  <p><a href="../../index.html">← Назад</a></p>
+  <script>
+    let n = 0;
+    document.getElementById('b').onclick = () => {
+      document.getElementById('n').textContent = ++n;
+    };
+  </script>
+</body>
+</html>

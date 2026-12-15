@@ -357,10 +357,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #skinLabel{position:absolute;left:5%;width:90%;bottom:0;background:linear-gradient(#fffdf1 4%,#fff5cf 18%,#ffd986);font-size:min(3.8vmin,24px);line-height:1.75;border:.7vmin solid #321905;box-shadow:0 .4vmin #ab613d;border-radius:8vmin;color:#361b13}
 #wardLens{position:absolute;left:12.3%;top:24.5%;width:22.3%;height:66%;border:1vmin solid #2b1107;border-radius:49% 49% 26% 26% / 33% 33% 12% 12%;background:linear-gradient(125deg,#a9ddf7 18%,#ecfbff 19% 23%,#a9ddf7 24% 31%,#ecfbff 32% 38%,#ade1fa 39%,#d1f6ff 100%);box-shadow:inset 0 0 0 1vmin #ffbf78,inset 0 0 0 1.65vmin #612616;pointer-events:none}
 #ward32{position:absolute;left:12%;width:23%;top:25%;height:65%;object-fit:contain;pointer-events:none}
-#trySkin:after{content:'';position:absolute;bottom:24%;right:0;width:18%;aspect-ratio:1;border:clamp(2px,.72vmin,5px) solid #25130d;border-radius:50%;background:#ffcf39;box-shadow:inset 0 .58vmin #fff1a7,0 .5vmin #602e13}
-#trySkin[aria-pressed=true]:after{background:linear-gradient(to right,#28160e 34%,transparent 34% 64%,#28160e 64%) center / 43% 49% no-repeat,#ffcf39}
-#trySkin[aria-pressed=false]:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 3L17 10L4 17Z' stroke='%2328160e' fill='%2328160e' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 58% center/53% no-repeat,#98edd6}
-</style></head><body><main id="stage"><div id="menu"><img id="kitchen"><canvas id="menuFx"></canvas><small id="build">v32.0</small><div id="avatar"><img id="hero"><img id="menuWear" hidden></div><section id="menuPanel"><img id="menuArt" alt="Сосисыч"><img id="logo" hidden><button id="play">▶ Играть</button><button id="bskin">Скины</button><button id="bward">Гардероб</button><button id="bset">Настройки</button><button id="babout">Об игре</button></section></div><div id="game" class="hidden"><img id="roomArt"><canvas id="c"></canvas><aside id="roomPanel"><b>Лобби</b><button id="copy">Код</button><div id="players"></div><button id="cfg">Настройки комнаты</button></aside><div id="jb"><div id="jk"></div></div><div id="actions"><button id="exit">Выйти</button><button id="myRole" hidden>Моя роль</button><button id="ready">Готов</button><button hidden id="startMatch">Старт</button></div><div id="mh" hidden>
+</style></head><body><main id="stage"><div id="menu"><img id="kitchen"><canvas id="menuFx"></canvas><small id="build">v32.1</small><div id="avatar"><img id="hero"><img id="menuWear" hidden></div><section id="menuPanel"><img id="menuArt" alt="Сосисыч"><img id="logo" hidden><button id="play">▶ Играть</button><button id="bskin">Скины</button><button id="bward">Гардероб</button><button id="bset">Настройки</button><button id="babout">Об игре</button></section></div><div id="game" class="hidden"><img id="roomArt"><canvas id="c"></canvas><aside id="roomPanel"><b>Лобби</b><button id="copy">Код</button><div id="players"></div><button id="cfg">Настройки комнаты</button></aside><div id="jb"><div id="jk"></div></div><div id="actions"><button id="exit">Выйти</button><button id="myRole" hidden>Моя роль</button><button id="ready">Готов</button><button hidden id="startMatch">Старт</button></div><div id="mh" hidden>
  <aside id="quest"><button id="qToggle"><i></i><b>Задания</b><strong></strong></button><div id="rows"></div></aside>
  <button id="identity"></button>
  <button id="miniMap"><canvas width="308" height="196"></canvas><span></span></button>
@@ -413,7 +410,10 @@ function paintPanel(id){
   g.restore();
  }
  if(id==='skins'){
-  paperPatch(578,116,494,327);
+  // Leave the entire illustrated close button and its shadow intact.
+  g.save();g.beginPath();g.rect(560,35,560,425);
+  g.moveTo(1108,85);g.arc(1065,85,43,0,Math.PI*2);g.clip('evenodd');
+  paperPatch(578,116,494,327);g.restore();
   g.save();g.fillStyle='#ffe5c7';
   g.beginPath();g.moveTo(581,116);g.lineTo(597,89);g.lineTo(670,85);
   g.lineTo(682,112);g.lineTo(710,112);g.lineTo(710,149);g.lineTo(581,149);g.fill();
@@ -470,7 +470,7 @@ const inkPaths=new Map();
 const stride=12,restCount=16;
 function pose32(frame,walking){
  const a=frame*Math.PI*2/(walking?stride:restCount),s=Math.sin(a),swing=Math.cos(a);
- return walking?{s,swing,lift:27*s*s+5*swing,tilt:.025*swing,open:1,breath:1}:
+ return walking?{s,swing,lift:45*s*s+6*Math.sin(2*a),tilt:.025+.035*swing,open:1,breath:1-.019*Math.cos(2*a)}:
  {s:0,swing:0,lift:0,tilt:.006*s,open:frame===12?.08:frame===11||frame===13?.78:1,breath:1+.012*s}
 }
 function character(g,key,frame=0,walking=false,acc=-1){
@@ -489,10 +489,14 @@ function character(g,key,frame=0,walking=false,acc=-1){
  g.save();g.lineCap='round';g.lineJoin='round';
  // Feet pass each other, rolling from heel to toe, with the supporting foot planted.
  for(const side of [-1,1]){
-  const right=side===1,air=Math.max(0,side*s),angle=side*swing,foot=right?705:481;
+  // One half-cycle of stance runs linearly backwards in local space.
+  // The lifted foot swings forward and rolls onto the heel.
+  const right=side===1,phase=(frame/stride+(right?0:.5))%1;
+  const air=phase>.5?Math.sin((phase-.5)*Math.PI*2):0;
+  const angle=phase<=.5?1-4*phase:Math.cos(phase*Math.PI*2),foot=right?705:481;
   g.save();
-  g.translate((pink?77:0)+(walking?(right?-88:85)+angle*158:0),(pink?-12:0)-air*79);
-  pivot(foot,right?1143:1168,walking?-.145*angle+.17*air:0);
+  g.translate((pink?77:0)+(walking?(right?-88:85)+angle*176:0),(pink?-12:0)-air*102);
+  pivot(foot,right?1143:1168,walking?-.15*angle+.32*air:0);
   if(walking){
    // A bent upper leg keeps both boots attached, even at full extension.
    const x=right?675:472,base=right?1066:1070;
@@ -507,7 +511,7 @@ function character(g,key,frame=0,walking=false,acc=-1){
   });
   g.restore()
  }
- g.translate(624,1061-lift);g.rotate(tilt);g.scale(1,breath);g.translate(-624,-1061);
+ g.translate(624,1061-lift);g.rotate(pink?tilt*.38:tilt);g.scale(1,breath);g.translate(-624,-1061);
  if(pink){
   for(const side of [-1,1]){
    g.save();pivot(side===1?892:402,646,-side*.19*swing);
@@ -527,7 +531,7 @@ function character(g,key,frame=0,walking=false,acc=-1){
   line('M429 620 Q605 602 713 770 Q761 662 862 637','#891063',23);
   line('M248 924 L332 904 M298 982 L330 952 M332 1021 L378 972 M355 737 L367 725 M359 850 L366 858 M381 889 L393 892 M420 928 L420 946 M884 957 L891 949 M929 934 L942 932 M972 977 L997 1025 M1056 823 L1110 837 M1053 742 L1089 730 M1042 710 L1073 683');
  }else{
-  g.save();pivot(865,757,.32*swing);
+  g.save();pivot(865,757,.44*swing+.07*s);
   shape('M858 723 C918 755 968 862 928 902 C897 936 841 938 813 899Z',arm,()=>oval(sole,829,799,57,100,-.55));g.restore();
   if(hot)shape('M747 280 C970 408 937 735 910 840 Q902 969 720 1001Z','#dc7534',()=>{
    fill('#ffb456','M835 382 Q934 603 875 891 L786 984Z');oval('#ffe3ca',902,550,6,12,-.36);oval('#ffe3ca',900,590,6,9)
@@ -585,7 +589,7 @@ function character(g,key,frame=0,walking=false,acc=-1){
   shape('M510 276 C493 249 460 244 447 208 C433 165 481 139 517 171 C517 123 567 118 579 153 C589 181 566 211 578 249 Q549 272 510 276Z',hot?body:arm,()=>{
    fill(n===3?light:shade,'M523 161 Q455 181 518 233 L588 205 L599 299 H410 V143Z')
   });
-  g.save();pivot(417,742,-.43*swing);
+  g.save();pivot(417,742,-.58*swing-.08*s);
   shape('M400 719 C368 722 304 786 306 838 C307 881 346 907 384 904 C421 902 430 866 435 837 C439 806 473 789 465 755 C458 731 427 710 400 719Z',arm,null,25);g.restore()
  }
  oval(black,690,498,38,69*open,-.14);oval(black,790,484,33,65*open,-.18);
@@ -617,17 +621,17 @@ function inkActor(g,p,x,y,h,dir=1,angle=0,f=0,moving=false){
  g.save();g.translate(x,y);g.rotate(angle);g.scale(dir*h/1061,h/1061);g.translate(-624,-1180);
  character(g,p?.skin,f,moving,p?.acc);g.restore()
 }
-const gaits=new Map();
+const gaits=new Map(),cycleDistance=4*176/1061;
 function movingActor(g,id,p,x,y,h,dir,t){
  let a=gaits.get(id);
  if(!a||t-a.t>350||Math.hypot(x-a.x,y-a.y)>h){
   a={x,y,t,dist:0,last:-Infinity,offset:gaits.size*427};gaits.set(id,a)
  }
  const distance=Math.hypot(x-a.x,y-a.y)/h;
- if(distance>.0015){a.dist=(a.dist+distance)%1.3;a.last=t}
+ if(distance>.0015){a.dist=(a.dist+distance)%cycleDistance;a.last=t}
  a.x=x;a.y=y;a.t=t;
  const walking=t-a.last<90;
- const f=walking?Math.floor(stride*a.dist/1.3):Math.floor((t+a.offset)/146)%restCount;
+ const f=walking?stride*a.dist/cycleDistance:Math.floor((t+a.offset)/146)%restCount;
  inkActor(g,p,x,y,h,dir,0,f,walking)
 }
 function drawing(parent,id,w,h){
@@ -637,10 +641,10 @@ function heroIcon(){
  const c=document.createElement('canvas');c.width=668;c.height=1068;
  inkActor(c.getContext('2d'),{skin:0},334,1063,1061);return c.toDataURL()
 }
-let previewWalk=true;
+
 function initSkins(){
  const card=$('skins').querySelector('.card');
- const show=mkBtn('',()=>{previewWalk=!previewWalk;refreshSkins()});show.id='trySkin';card.append(show);
+ const show=document.createElement('div');show.id='trySkin';card.append(show);
  drawing(show,'look32',390,500);
  const label=document.createElement('span');label.id='skinLabel';show.append(label);
  const grid=document.createElement('div');grid.id='rack32';card.append(grid);
@@ -657,23 +661,21 @@ function initSkins(){
 }
 function refreshSkins(){
  $('skinLabel').textContent=skinNames[selectedSkin];
- $('trySkin').setAttribute('aria-label',previewWalk?'Остановиться':'Идти');
- $('trySkin').setAttribute('aria-pressed',String(previewWalk));
  [...$('rack32').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(selectedSkin===i)));
  updateMenuWear()
 }
 function refreshActor(id,p,h,y,t,walking=false){
  const c=$(id);if(!c)return;
- const f=walking?Math.floor(t/65)%stride:Math.floor(t/146)%restCount;
+ const f=walking?(Math.floor(t/25)%24)/2:Math.floor(t/146)%restCount;
  const stamp=[selectedSkin,p.acc,f,walking,cosmeticImages[p.acc]?.naturalWidth].join('/');
  if(c.stamp===stamp)return;
  c.stamp=stamp;const g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
- inkActor(g,p,c.width/2-(selectedSkin===6?h*.04:0),y,Math.min(h,(y-12)/skinHeight(p)),1,0,f,walking)
+ inkActor(g,p,c.width/2-(selectedSkin===6?h*.04:0),y,Math.min(h,(y-(walking?42:12))/skinHeight(p)),1,0,f,walking)
 }
 function updateMenuWear(t=performance.now()){
  const p={skin:selectedSkin,acc:picked[0]};
  refreshActor('menu32',p,738,982,t);
- if(!$('skins').classList.contains('hidden'))refreshActor('look32',p,377,472,t,previewWalk);
+ if(!$('skins').classList.contains('hidden'))refreshActor('look32',p,377,472,t,true);
  if(!$('ward').classList.contains('hidden'))refreshActor('ward32',p,433,520,t)
 }
 // Keep the illustrated kitchen, flames and final ash frame. The first two panels
@@ -1236,7 +1238,7 @@ const ox=Math.min(0,Math.max(w-1648*z,w/2-me.x*z)),oy=Math.min(0,Math.max(h-928*
  }
  ctx.translate(ox,oy);ctx.scale(z,z);ctx.drawImage($("roomArt"),0,0,1648,928);ctx.save();ctx.scale(2,2);kitchenFx(ctx,ts,true);ctx.restore();let list=Object.keys(players).map(id=>{let p=players[id];if(id===myId)return {...me,id};let v=view[id]||(view[id]={x:p.x,y:p.y});v.x+=(p.x-v.x)*Math.min(1,dt*14);v.y+=(p.y-v.y)*Math.min(1,dt*14);return {...p,...v,id}}).sort((a,b)=>a.y-b.y);for(let id of followers.keys())if(cosmeticIndex(players[id]?.pet,5)<0)followers.delete(id);let pets=list.filter(p=>cosmeticIndex(p.pet,5)>=0).map(p=>updatePet(p,dt)); const labels=[];list=list.concat(pets,furniture).sort((a,b)=>a.y-b.y);for(let p of list){if(p.mask){
  ctx.save();ctx.scale(2,2);ctx.clip(p.mask);ctx.drawImage($('roomArt'),0,0,824,464);ctx.restore();continue
- }if(p.id.endsWith('-pet')){drawPet(p,ts);continue}const hh=135;movingActor(ctx,p.id,p,p.x,p.y,hh,p.f||1,ts);ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#fff4dc';ctx.fillStyle='#291a16';let n=(p.id===hostId?'♛ ':'')+p.name;let nyLabel=p.y-hh*skinHeight(p)-13;labels.push([n,p.x,nyLabel])}
+ }if(p.id.endsWith('-pet')){drawPet(p,ts);continue}const hh=135;movingActor(ctx,p.id,p,p.x,p.y,hh,p.f||1,ts);ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#fff4dc';ctx.fillStyle='#291a16';let n=(p.id===hostId?'♛ ':'')+p.name;let nyLabel=p.y-hh*skinHeight(p)-19;labels.push([n,p.x,nyLabel])}
  for(const [name,x,y] of labels){ctx.strokeText(name,x,y);ctx.fillText(name,x,y)}
  if(keys.KeyH||S.debug)drawDebug()}requestAnimationFrame(frame);
 
@@ -2081,7 +2083,7 @@ function drawWorld(ts,dt,ax,ay){
   if(obj.flat)placeHero(ctx,player,u+16,v-5,33,1,-Math.PI/2);
   else{
    if(obj.kind==="double")inkActor(ctx,player,u,v,38);else movingActor(ctx,id,player,u,v,38,obj.f||1,ts);
-   labels.push([u,v-(38*skinHeight(player)+5),player?.name||'',id])
+   labels.push([u,v-(38*skinHeight(player)+7),player?.name||'',id])
   }
   ctx.restore()
  }

@@ -1,1 +1,1 @@
-{"name": "Сосисыч", "short_name": "Сосисыч", "start_url": "./index.html?v=41.0", "scope": "./", "display": "standalone", "orientation": "landscape", "background_color": "#ffdbad", "theme_color": "#ffdbad", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
+{"name": "Сосисыч", "short_name": "Сосисыч", "start_url": "./index.html?v=42.0", "scope": "./", "display": "standalone", "orientation": "landscape", "background_color": "#ffdbad", "theme_color": "#ffdbad", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

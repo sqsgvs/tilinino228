@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Сосисыч"><title>Сосисыч</title><link rel="manifest" href="./manifest.json?v=47"><link rel="apple-touch-icon" href="./icon.png?v=26"><link rel="icon" href="./icon.png?v=26"><meta name="application-name" content="Сосисыч"><style>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Сосисыч"><title>Сосисыч</title><link rel="manifest" href="./manifest.json?v=48"><link rel="apple-touch-icon" href="./icon.png?v=26"><link rel="icon" href="./icon.png?v=26"><meta name="application-name" content="Сосисыч"><style>
 *{box-sizing:border-box}body{margin:0;background:#ffe0b9;color:#291a16;font: bold clamp(13px,2.4vmin,22px) system-ui,sans-serif;overflow:hidden}button,input{font:inherit;color:inherit}button{border:3px solid #291a16;border-radius:20px;background:#ffca45;box-shadow:0 4px #291a16;padding:.45em .8em;cursor:pointer}button:active{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.55}input{width:100%;border:3px solid #291a16;border-radius:14px;padding:.6em;background:#fff8e9} .hidden{display:none!important}#stage{position:absolute;inset:0;overflow:hidden}#menu,#game,#boot{position:absolute;inset:0}#kitchen{width:100%;height:100%;object-fit:cover}#hero{position:absolute;height:67%;left:10%;bottom:4%;object-fit:contain;animation:breathe 2s infinite ease-in-out}@keyframes breathe{50%{transform:scaleY(.985)}}#menuPanel{position:absolute;right:3%;top:3%;height:94%;width:36%;display:flex;flex-direction:column;justify-content:center;gap:1.2%;padding:2% 2%;background:#ffe5bd;border:4px solid #291a16;border-radius:28px;box-shadow:0 5px #291a16}#logo{width:100%;height:25%;object-fit:contain}#menuPanel button{flex:1;min-height:0;position:relative;font-size:clamp(14px,3.8vmin,28px);padding:0}#menuPanel button:before{content:'';position:absolute;left:5%;top:12%;width:9%;height:12%;border-radius:100%;background:#fff9}#menuPanel button:nth-of-type(2){background:#ff8c91}#menuPanel button:nth-of-type(3){background:#d9a1df}#menuPanel button:nth-of-type(4){background:#9cdbbd}#menuPanel button:nth-of-type(5){background:#c9b0e8}.overlay{position:absolute;inset:0;background:#24130f88;display:grid;place-items:center;z-index:5;padding:3%}.card{background:#ffe8c8;border:4px solid #291a16;border-radius:25px;box-shadow:0 5px #291a16;width:min(78%,650px);max-height:100%;overflow:auto;padding:2%;position:relative;text-align:center}.card h2{margin:0 0 .5em;font-size:1.5em;color:#a82f31}.card p{margin:.5em}.close{position:absolute;right:8px;top:8px;background:#ef655b;padding:.15em .5em}.stack{display:grid;gap:9px}.row2{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}.skinrow{display:flex;align-items:center;justify-content:center;gap:8%;height:clamp(90px,45vmin,250px)}.skinrow img{height:100%;max-width:45%;object-fit:contain}.skinrow button{height:65%;width:25%}.skinrow button img{max-width:100%;width:100%}.book{display:flex;background:#a83235;border:3px solid #291a16;border-radius:16px;padding:8px;gap:4px}.book>*{width:50%;background:#fff3d9;border-radius:12px;padding:10px;display:grid;place-items:center}.book img{width:100%}#roomArt{position:absolute;width:100%;height:100%;object-fit:contain}#c{touch-action:none;position:absolute;inset:0;width:100%;height:100%}#roomPanel{position:absolute;left:1%;top:2%;width:22%;max-height:65%;overflow:auto;background:#ffe4bd;border:3px solid #291a16;border-radius:18px;padding:8px;font-size:.85em}#roomPanel button{width:100%}#players{padding:5px;overflow-wrap:anywhere}#actions{position:absolute;right:2%;bottom:3%;display:flex;gap:8px}#jb{position:absolute;border:3px solid #291a16;background:#fff4d888;border-radius:50%;transform:translate(-50%,-50%);touch-action:none;max-width:25vmin;max-height:25vmin}#jk{position:absolute;left:50%;top:50%;width:40%;height:40%;border-radius:50%;background:#ef8d83;border:3px solid #291a16;transform:translate(-50%,-50%)}#status{position:absolute;z-index:10;top:2%;left:50%;transform:translateX(-50%);background:#fff4dc;border-radius:10px;padding:5px;pointer-events:none}#status:empty{display:none}#boot{z-index:20;background:#ffe0b9;display:grid;place-items:center;text-align:center}#boot img{position:absolute;width:100%;height:100%;object-fit:cover}#bootInfo{position:absolute;bottom:5%;width:65%;background:#ffe0b9;padding:8px;border-radius:18px}progress{width:100%;height:24px;accent-color:#e44e48}#rotate{display:none}@media(orientation:portrait){#rotate{display:grid;position:absolute;inset:0;z-index:30;background:#ffe0b9;place-items:center;text-align:center;padding:25px;font-size:24px}}
 #menuPanel{z-index:2;visibility:visible;opacity:1}#bootInfo{bottom:4%;width:60%;padding:1%;background:#ffe0b9; border-radius:12px}#boot img{object-fit:fill} .track{height:5vmin;border:3px solid #291a16;border-radius:30px;background:#fff2dc;position:relative;overflow:hidden}.track #fill{height:100%;background:#ef554b;transition:width .2s}.track span{position:absolute;inset:0;display:grid;place-items:center;color:#291a16}#loading{font-size:clamp(11px,2.7vmin,22px)}#bootInfo progress{display:none} #boot{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#ffdbad}#boot img{position:relative;width:100%;height:76%;object-fit:contain;min-height:0}#bootInfo{position:relative;bottom:auto;width:min(72%,720px);background:transparent;padding:0 0 1%;} .track{height:7vmin;border:3px solid #291a16;box-shadow:0 3px #291a16;background:#fff2dc}#fill{background:repeating-linear-gradient(125deg,#ef554b 0 22px,#ff7769 22px 44px)!important;width:0}#loading{margin-top:7px}#logo{min-height:0}#menuPanel{padding:1.5%;gap:1.5%;}#menuPanel button{font-weight:900;letter-spacing:.01em} .card{border-radius:24px;box-shadow:0 5px #291a16,inset 0 0 0 5px #f4ba9e;padding:2.5%;width:min(78%,650px)}.card h2{display:table;margin:0 auto .5em;background:#ffce55;color:#291a16;border:3px solid #291a16;border-radius:20px;padding:.2em 1.2em;font-weight:900}.done,#connect{background:#98d9ae}.close{z-index:2}#wardArt{display:block;max-width:90%;height:43vmin;object-fit:contain;margin:0 auto 8px;border-radius:12px}#ward .card{width:min(65%,540px)}#join .card{width:min(58%,480px);background:repeating-linear-gradient(#ffe8c8 0 28px,#f7d8b5 29px,#ffe8c8 30px)}#join .stack{gap:7px}#join input{text-align:center}#skins .skinrow>img{background:#d7eee3;border:4px solid #bc7960;border-radius:48% 48% 15% 15%;padding:5px 12px}#skins .skinrow button{width:24%;height:85%}#set .row2 button{background:#ef8c79;min-width:32%}.book{gap:0;padding:7px;border-radius:15px 15px 25px 25px;box-shadow:0 4px #291a16}.book>*{margin:0;border:2px solid #8e5038;border-radius:15px 30px 12px 12px;box-shadow:inset 0 -5px #e9c79d;min-height:24vmin}.book p{border-radius:30px 15px 12px 12px;font-size:.95em}.overlay:not(.hidden) .card{animation:pop .2s ease-out}@keyframes pop{from{transform:scale(.94);opacity:.5}to{transform:scale(1);opacity:1}}#menuPanel button:focus-visible{outline:3px solid white}#menuPanel{height:94%;width:auto;aspect-ratio:1123/1401;right:3%;top:3%;padding:0;display:block;background:none;border:0;border-radius:0;box-shadow:none}#menuArt{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}#menuPanel button{position:absolute;left:11%;width:76%;height:12%;min-height:0;opacity:0;border:0;box-shadow:none;padding:0;touch-action:manipulation}#menuPanel button:focus-visible{opacity:1;background:#ffffff33;color:transparent;outline:3px solid white}#menuPanel button:active{opacity:1;background:#0002;color:transparent;transform:none}#menuPanel button:before{display:none}#play{top:30%}#bskin{top:43.5%}#bward{top:56.5%}#bset{top:69%}#babout{top:82%}#logo[hidden]{display:none}#bookLogo{object-fit:contain}#ward .card{width:min(88%,850px);padding:0;background:none;border:0;box-shadow:none;overflow:visible}#ward .card>h2,#ward .card>.close,#ward .card>.done,#wardArt{display:none!important}#wardUI{position:relative;width:100%;aspect-ratio:1672/941;max-height:88vh}#wardBoard{width:100%;height:100%;display:block}#wardHits{position:absolute;inset:0}#wardHits button{position:absolute;box-shadow:none;border:0;background:transparent;padding:0;color:transparent}#wardHits button.chosen{border:3px solid #26954d;background:#79dc5733}#wardHits button.petpick{background:#ffcf89;color:#291a16;border:2px solid #291a16;font-size:clamp(10px,2.5vmin,17px)}#roomArt{display:none}#roomPanel{background:#ffe5bd;box-shadow:0 4px #291a16;max-width:180px}#actions button{background:#ffcf55}#actions #ready{background:#98d9ae}#actions #exit{background:#ff8c91}#jb{background:#ffe9bf99;box-shadow:0 4px #291a16}#menuFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#build{position:absolute;bottom:1%;right:1%;z-index:5;color:#fff4dc;text-shadow:1px 1px #392019} .overlay .card{background:#ffe5bd;border:4px solid #392019;box-shadow:0 6px #392019,inset 0 0 0 6px #f4b39b;border-radius:28px}.overlay h2{color:#c94c43;text-shadow:1px 2px #fff4dc}.overlay button:not(.close){background:linear-gradient(#fff0a0 0 15%,#ffc64c 16% 85%,#ee9d35 86%);border:3px solid #392019;box-shadow:0 3px #392019;border-radius:18px}.overlay input{background:#fff5e0;border:3px solid #392019;box-shadow:inset 0 3px #e9c7a6}#wardHits button:not(.petpick){background:transparent;box-shadow:none;border:0}#wardHits button.chosen{border:3px solid #26954d;background:#79dc5733}#wardHits button.petpick{background:linear-gradient(#fff0a0 0 18%,#ffc64c 19% 85%,#ee9d35 86%);border:2px solid #392019;box-shadow:0 2px #392019;color:#392019;border-radius:12px}#wardHits button.petpick.selected{background:#9ee0a4}#menuWear,#wardWear{position:absolute;pointer-events:none;object-fit:contain;z-index:1}#menuWear[hidden],#wardWear[hidden]{display:none}#wardGrid{position:absolute;left:40%;top:19%;width:53.5%;height:72%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:36%;gap:2%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:#ffe4b6;padding:1%;border-radius:12px;scrollbar-width:none}#wardGrid::-webkit-scrollbar{display:none}#wardHits #wardGrid .wearTile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:0;border:2px solid #392019;border-radius:12px;background:#fff0ce;color:#392019;padding:4%;overflow:hidden;touch-action:pan-y}#wardGrid .wearTile img{min-height:0;flex:1;width:90%;object-fit:contain;pointer-events:none}#wardGrid .wearTile span{font-size:clamp(8px,2vmin,14px);background:#ffcb54;border:1px solid #392019;border-radius:8px;padding:2px;width:100%;pointer-events:none}#wardGrid .activeWear span{background:#9ee0a4}#wardSlider{position:absolute;left:94%;top:20%;width:3%;height:70%;padding:0;border:0;writing-mode:vertical-lr;direction:ltr;appearance:auto;-webkit-appearance:slider-vertical;accent-color:#ed7386;touch-action:none;background:#ffe4b6}#ward .card{width:min(88vw,156vh,850px);border:0;background:none;box-shadow:none;padding:0}
 #wardUI{overflow:hidden;border-radius:6% / 10%}
@@ -572,8 +572,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #myCard .fallback47{width:min(82vw,145vh);padding:7vh 6vw;background:var(--ink-cream) center/100% 100% no-repeat;text-align:center;color:#301408;font:900 min(4.4vh,2.4vw) Bun,system-ui}
 .fallback47 h1{font-size:9vh;margin:0 0 2vh}
 .fallback47 div{margin:1vh 0}
-#myCard:after{content:"v47.0";position:absolute;bottom:1vh;right:2vw;color:white;text-shadow:0 1px 3px #311;font-size:2.5vh;pointer-events:none}
-</style></head><body><main id="stage"><div id="menu"><img id="kitchen"><canvas id="menuFx"></canvas><small id="build">v47.0</small><div id="avatar"><img id="hero"><img id="menuWear" hidden></div><section id="menuPanel"><img id="menuArt" alt="Сосисыч"><img id="logo" hidden><button id="play">▶ Играть</button><button id="bskin">Скины</button><button id="bward">Гардероб</button><button id="bset">Настройки</button><button id="babout">Об игре</button></section></div><div id="game" class="hidden"><img id="roomArt"><canvas id="c"></canvas><aside id="roomPanel"><b>Лобби</b><button id="copy">Код</button><div id="players"></div><button id="cfg">Настройки комнаты</button></aside><div id="jb"><div id="jk"></div></div><div id="actions"><button id="exit">Выйти</button><button id="myRole" hidden>Моя роль</button><button id="ready">Готов</button><button hidden id="startMatch">Старт</button></div><div id="mh" hidden>
+#myCard:after{content:"v48.0";position:absolute;bottom:1vh;right:2vw;color:white;text-shadow:0 1px 3px #311;font-size:2.5vh;pointer-events:none}
+</style></head><body><main id="stage"><div id="menu"><img id="kitchen"><canvas id="menuFx"></canvas><small id="build">v48.0</small><div id="avatar"><img id="hero"><img id="menuWear" hidden></div><section id="menuPanel"><img id="menuArt" alt="Сосисыч"><img id="logo" hidden><button id="play">▶ Играть</button><button id="bskin">Скины</button><button id="bward">Гардероб</button><button id="bset">Настройки</button><button id="babout">Об игре</button></section></div><div id="game" class="hidden"><img id="roomArt"><canvas id="c"></canvas><aside id="roomPanel"><b>Лобби</b><button id="copy">Код</button><div id="players"></div><button id="cfg">Настройки комнаты</button></aside><div id="jb"><div id="jk"></div></div><div id="actions"><button id="exit">В меню</button><button id="myRole" hidden>Моя роль</button><button id="ready">Готов</button><button hidden id="startMatch">Старт</button></div><div id="mh" hidden>
  <aside id="quest"><button id="qToggle"><span class="meter44"><i></i></span><b>Задания</b><strong></strong></button><div id="rows"></div></aside>
  <button id="identity"></button>
  <button id="miniMap"><canvas width="308" height="196"></canvas><span></span></button>
@@ -1126,17 +1126,10 @@ async function acceptRules(s,packet){
   s.rev=data.rev;s.deal=data.deal;s.mine=mine;cfg=normalizeRules(data.settings);
   if(joined){
    players=seats(Object.fromEntries(humans().map(k=>[k,players[k]])));renderPlayers();
-   if(mine)startRun(s).catch(async e=>{
-    console.error('v47 start',e);
+   if(mine)startRun(s).catch(e=>{
     if(session!==s||run?.s!==s)return;
-    const owner=isOwner();
-    endRun();
-    if(owner){
-     await new Promise(resolve=>setTimeout(resolve,0));
-     if(s!==session)return;
-     if(!await commitRules(null,'reset')&&session===s)leave()
-    }else leave();
-    say('v47 · Ошибка запуска · '+e.name,6000)
+    console.error('v48 start',e);
+    leave();say('v48 · Ошибка запуска. Вы в главном меню.',6000)
    });
    else{endRun();$('myCard').classList.add('hidden');$('myCard').replaceChildren()}
    refreshSettings()
@@ -1322,13 +1315,13 @@ async function enter(code,creating){
     if(creating&&count){reason="Код занят";return}
     // Firebase may first call this with an empty local cache.
     if(!creating&&!count){reason="Такой комнаты нет. Проверь код.";return v}
-    if(!creating&&v.build!==47){reason="Создай новую комнату v47";return}
-    if(!creating&&(!v.owner||!v.verifyKey||!members[v.owner])){reason="Нужна новая комната версии 47";return}
+    if(!creating&&v.build!==48){reason="Создай новую комнату v48";return}
+    if(!creating&&(!v.owner||!v.verifyKey||!members[v.owner])){reason="Нужна новая комната версии 48";return}
     if(!creating&&v.dealt){reason="Матч уже идёт";return}
     if(!creating&&v.state==="play"){reason="Игра уже идёт";return}
     if(count+(v?.practice||0)>=10){reason="В комнате уже 10 игроков";return}
     reason="";
-    if(creating)v={build:47,state:"lobby",owner:myId,verifyKey:signing.publicKey,cfg:first};
+    if(creating)v={build:48,state:"lobby",owner:myId,verifyKey:signing.publicKey,cfg:first};
     const spots=[[480,490],[1110,490],[480,620],[1110,620],[660,740],[950,740],[660,410],[980,410],[340,540],[1290,540]];
     const [x,y]=spots.find(([x,y])=>Object.values(members).every(p=>Math.hypot(p.x-x,p.y-y)>80))||spots[count];
     me={name,x,y,exchangeKey:keys.publicKey,color:COLORS[count%8],f:1,t:D.serverTimestamp(),k:0,skin:selectedSkin,r:false,acc:cosmeticIndex(picked[0],12),pet:cosmeticIndex(picked[1],9)};
@@ -1361,6 +1354,7 @@ async function enter(code,creating){
  finally{busy=false}
 }
 function leave(){
+ closeAll();$('myCard').classList.add('hidden');$('scene').replaceChildren();
  joined=false;stopClock?.();stopClock=null;endRun();lastRound=null;session=null;hostId=null;cfg=normalizeRules();$('myRole').hidden=true;$('myCard').replaceChildren();
  unsub?.();unsub=null;offlineStop?.();offlineStop=null;
  const old=myRef;
@@ -2190,7 +2184,7 @@ function prepareDirector(ids,picks,rules,rev){
 }
 function endRun(){
  if(!run)return;
- run=null;world=null;myState=null;lastRound=null;
+ clearTimeout(run.launchTimer);run=null;world=null;myState=null;lastRound=null;
  document.body.classList.remove('inMatch');$('mh').hidden=true;
  closeScene();closeAll();followers.clear();view={};lastSent='';
  if(me&&session&&joined){
@@ -2207,6 +2201,11 @@ async function startRun(s){
  const r=run={s,rev:s.rev,order:0,cmd:0,jump:0,hash:'',scene:'',phase:'',drawer:true,look:{},timer:0};
  lastSent='';followers.clear();view={};
  if(!terrain.length)terrain.push(buildFloor(0),buildFloor(1));
+ r.launchTimer=setTimeout(()=>{
+  if(run===r&&(!world||world.phase==='intro')){
+   leave();say('Матч не запустился. Вы в главном меню.',6000)
+  }
+ },25000);
  // receiveRound opens the intro only after verifying the roster and private role.
  r.key=await exchange(s.keys.privateKey,s.deal.sender);
  if(run!==r)return;
@@ -2251,6 +2250,7 @@ async function receiveRound(packet){
    $('mh').hidden=false
   }
   r.order=data.num;world=data.w;myState=priv;
+  if(world.phase!=='intro')clearTimeout(r.launchTimer);
   const role=roleMap.get(priv.role);session.mine={...role,target:priv.target};
   const dest=world.jump[myId];
   if(dest.n!==r.jump){
@@ -2732,7 +2732,7 @@ function menuGame(){
  const box=paperShell('pause');
  box.append(element('h1','','Сосисыч'),ui('',roomName(me)+' · '+(me.floor+1)+' этаж'),ui('summary','WASD · Ходьба　 E · Действие　 B · Собрание　 M · Карта'),ui('summary','R · Сообщить　 F · Способность　 Q · Убить　 V · Люк'),control('Моя роль',showCard),control('Продолжить',closeScene));
  if(isOwner())box.append(control('Вернуть всех в лобби',()=>confirmGame(true)));
- box.append(control('Выйти из комнаты',()=>confirmGame(false)))
+ box.append(control('В меню',()=>confirmGame(false)))
 }
 function confirmGame(reset){
  const box=paperShell('confirm');
@@ -2964,7 +2964,7 @@ function renderPhase(){
   box.append(element('h1','banner',w.title),ui('',w.reason),ui('summary',w.winners.map(pointName).join(' · ')));winners42(box,w);
   if(isOwner())box.append(control('Вернуть всех в лобби',()=>commitRules(null,'reset')));
   else box.append(ui('summary','Ведущий вернёт всех в лобби'));
-  box.append(control('Выйти из комнаты',leave))
+  box.append(control('В меню',leave))
  }
 }
 function sceneTick(t){

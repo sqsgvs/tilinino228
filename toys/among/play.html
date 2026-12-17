@@ -1,0 +1,18 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сосисыч</title>
+<style>body{display:grid;place-items:center;height:90vh;background:#ffe0b9;font:bold 20px system-ui}a{color:#442111}</style>
+<a href="./index.html?v=47.0">Открыть «Сосисыч»</a>
+<script>
+(async()=>{
+ const url=new URL('./index.html',location.href);
+ let version=47;
+ try{
+  const response=await fetch('./manifest.json',{cache:'no-store',signal:AbortSignal.timeout(3500)});
+  const start=new URL((await response.json()).start_url,location.href);
+  const latest=Number(start.searchParams.get('v'));
+  if(Number.isSafeInteger(latest)&&latest>version)version=latest
+ }catch{}
+ url.searchParams.set('v',version+'.0');
+ url.searchParams.set('launch',Date.now());
+ location.replace(url)
+})();
+</script></html>

@@ -568,7 +568,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #wardHits[data-pets=true] #wardGrid .wearTile img{object-fit:contain;object-position:center;padding:3%;box-sizing:border-box}
 #mh #quest:has(#rows:not(:empty)){padding-bottom:5.7vmin}
 #mh #quest #rows{margin-inline:1.55vmin}
-</style></head><body><main id="stage"><div id="menu"><img id="kitchen"><canvas id="menuFx"></canvas><small id="build">v45.0</small><div id="avatar"><img id="hero"><img id="menuWear" hidden></div><section id="menuPanel"><img id="menuArt" alt="Сосисыч"><img id="logo" hidden><button id="play">▶ Играть</button><button id="bskin">Скины</button><button id="bward">Гардероб</button><button id="bset">Настройки</button><button id="babout">Об игре</button></section></div><div id="game" class="hidden"><img id="roomArt"><canvas id="c"></canvas><aside id="roomPanel"><b>Лобби</b><button id="copy">Код</button><div id="players"></div><button id="cfg">Настройки комнаты</button></aside><div id="jb"><div id="jk"></div></div><div id="actions"><button id="exit">Выйти</button><button id="myRole" hidden>Моя роль</button><button id="ready">Готов</button><button hidden id="startMatch">Старт</button></div><div id="mh" hidden>
+</style></head><body><main id="stage"><div id="menu"><img id="kitchen"><canvas id="menuFx"></canvas><small id="build">v46.0</small><div id="avatar"><img id="hero"><img id="menuWear" hidden></div><section id="menuPanel"><img id="menuArt" alt="Сосисыч"><img id="logo" hidden><button id="play">▶ Играть</button><button id="bskin">Скины</button><button id="bward">Гардероб</button><button id="bset">Настройки</button><button id="babout">Об игре</button></section></div><div id="game" class="hidden"><img id="roomArt"><canvas id="c"></canvas><aside id="roomPanel"><b>Лобби</b><button id="copy">Код</button><div id="players"></div><button id="cfg">Настройки комнаты</button></aside><div id="jb"><div id="jk"></div></div><div id="actions"><button id="exit">Выйти</button><button id="myRole" hidden>Моя роль</button><button id="ready">Готов</button><button hidden id="startMatch">Старт</button></div><div id="mh" hidden>
  <aside id="quest"><button id="qToggle"><span class="meter44"><i></i></span><b>Задания</b><strong></strong></button><div id="rows"></div></aside>
  <button id="identity"></button>
  <button id="miniMap"><canvas width="308" height="196"></canvas><span></span></button>
@@ -1306,13 +1306,13 @@ async function enter(code,creating){
     if(creating&&count){reason="Код занят";return}
     // Firebase may first call this with an empty local cache.
     if(!creating&&!count){reason="Такой комнаты нет. Проверь код.";return v}
-    if(!creating&&v.build!==45){reason="Создай новую комнату v45";return}
-    if(!creating&&(!v.owner||!v.verifyKey||!members[v.owner])){reason="Нужна новая комната версии 45";return}
+    if(!creating&&v.build!==46){reason="Создай новую комнату v46";return}
+    if(!creating&&(!v.owner||!v.verifyKey||!members[v.owner])){reason="Нужна новая комната версии 46";return}
     if(!creating&&v.dealt){reason="Матч уже идёт";return}
     if(!creating&&v.state==="play"){reason="Игра уже идёт";return}
     if(count+(v?.practice||0)>=10){reason="В комнате уже 10 игроков";return}
     reason="";
-    if(creating)v={build:45,state:"lobby",owner:myId,verifyKey:signing.publicKey,cfg:first};
+    if(creating)v={build:46,state:"lobby",owner:myId,verifyKey:signing.publicKey,cfg:first};
     const spots=[[480,490],[1110,490],[480,620],[1110,620],[660,740],[950,740],[660,410],[980,410],[340,540],[1290,540]];
     const [x,y]=spots.find(([x,y])=>Object.values(members).every(p=>Math.hypot(p.x-x,p.y-y)>80))||spots[count];
     me={name,x,y,exchangeKey:keys.publicKey,color:COLORS[count%8],f:1,t:D.serverTimestamp(),k:0,skin:selectedSkin,r:false,acc:cosmeticIndex(picked[0],12),pet:cosmeticIndex(picked[1],9)};
@@ -2191,8 +2191,7 @@ async function startRun(s){
  const r=run={s,rev:s.rev,order:0,cmd:0,jump:0,hash:'',scene:'',phase:'',drawer:true,look:{},timer:0};
  lastSent='';followers.clear();view={};
  if(!terrain.length)terrain.push(buildFloor(0),buildFloor(1));
- document.body.classList.add('inMatch');
- $('mh').hidden=false;showCard();
+ // receiveRound opens the intro only after verifying the roster and private role.
  r.key=await exchange(s.keys.privateKey,s.deal.sender);
  if(run!==r)return;
  if(isOwner()){
@@ -2231,6 +2230,10 @@ async function receiveRound(packet){
   if(data.owner!==r.s.owner||data.rev!==r.rev||data.num<=r.order)return;
   const priv=await cryptBox(r.key,'state'+r.rev+r.s.id,data.private[r.s.id],true);
   if(r!==run||data.num<=r.order)return;
+  if(!r.order){
+   document.body.classList.add('inMatch');
+   $('mh').hidden=false
+  }
   r.order=data.num;world=data.w;myState=priv;
   const role=roleMap.get(priv.role);session.mine={...role,target:priv.target};
   const dest=world.jump[myId];
@@ -2618,7 +2621,7 @@ function paintName(g,role){
  g.restore()
 }
 function showCard(){
- if(!run||!session?.mine)return;
+ if(!run||!world||!session?.mine)return;
  const role=session.mine,recap=world?.phase==='play';
  open('myCard');const card=$('myCard');card.replaceChildren();
  const paper=ui('premiere'+(recap?' recap':'')),label=ui('revealTime'),dots=ui('seconds');

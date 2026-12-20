@@ -25,4 +25,13 @@ game.dead.self='out';assert.equal(level(),0);
 game.phase='play';assert.equal(level(),0);
 game.dead.other='vote';assert.equal(level(),1);
 state.document.hidden=true;assert.equal(level(),0);
+// Each relay packet must decode independently, even after a dropped packet.
+const codec=runInNewContext(html.slice(html.indexOf('const rate=8000,frame='),html.indexOf('let capture=null,force='))+';codec');
+const tone=Float32Array.from({length:1200},(_,i)=>.3*Math.sin(i*Math.PI/10));
+const block=codec(tone,false);
+assert.equal(block.length,600);
+const decoded=codec(block,true);
+assert.equal(decoded.length,tone.length);
+assert(Math.sqrt(decoded.reduce((sum,v,i)=>sum+(v-tone[i])**2,0)/tone.length)<.04);
+assert.deepEqual(codec(codec(new Float32Array(1200),false),true).every(v=>Math.abs(v)<.005),true);
 console.log('OK');

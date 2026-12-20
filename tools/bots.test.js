@@ -6,7 +6,10 @@ const w={round:1,phase:'meet',until:60000,chat:[],discuss:0};
 const d={pub:w,personal:{c:{teamMates:[],role:'crew'}},votes:{}};
 const context={setTimeout,clearTimeout,AbortController,pointName:id=>names[id],living:()=>Object.keys(names),alive:()=>true,botId:k=>k!=='a',clock:()=>1000,liveDirector:()=>d,cfg:{talk:0},teamOf:()=>0,act:(d,id,a,v)=>{if(a==='vote')d.votes[id]=v;else w.chat.push({msg:v,id})}};
 vm.runInNewContext(code,context);
-for(const [msg,type] of [['Бот 2 убил','accuse'],['Бот 2, где был?','where'],['Бот 2 не убийца','clear'],['Бот 2 был со мной','clear'],['Бот 2 не убил','clear'],['Кто убил Бот 2?','other']]){
+for(const [msg,type] of [['Бот 2 убил','accuse'],
+ ['Схуяли это я убийца? Бот 2 подтвердит.','other'],
+ ['Бот 2 его захуярил в столовой','accuse'],
+ ['Бот 2 не грохнул его','clear'],['Бот 2, где был?','where'],['Бот 2 не убийца','clear'],['Бот 2 был со мной','clear'],['Бот 2 не убил','clear'],['Кто убил Бот 2?','other']]){
  assert.equal(context.read64(w,{msg}).type,type,msg)
 }
 function vote(ids){

@@ -17,15 +17,39 @@ with sync_playwright() as pw:
       terrain.push(buildYard68());
       if (stairs.length || starts.length !== 10 || errands.length !== 10) throw Error('roster');
       const goals = errands.flat().concat([spot(0,...bell)], tunnels[0].map(a=>spot(0,...a)));
-      for (const goal of goals) {
-        const path = field(0,goal);
-        for (const [x,y] of starts) {
-          const key = Math.round(x/pitch)+gridWidth*Math.round(y/pitch);
-          if (!legal(0,x,y) || !legal(0,goal.x,goal.y) || path[key]<0)
-            throw Error([x,y,'cannot reach',goal.x,goal.y]);
+      const errors=[];
+      const grid=(x,y)=>Math.round(x/pitch)+gridWidth*Math.round(y/pitch);
+      const route=field(0,goals[0]);
+      function check(x,y){
+        if(!legal(0,x,y)||route[grid(x,y)]<0)errors.push('blocked '+[x,y]);
+      }
+      for(const xy of starts)check(...xy);
+      for(const group of Object.values(approaches69))for(const xy of group)check(...xy);
+      for(const goal of goals){
+        check(goal.x,goal.y);
+        const path=field(0,goal);
+        for(const [x,y] of starts){
+          const p=spot(0,x,y);
+          // Walk each route with the production collision resolver.
+          for(let n=0;n<1500;n++){
+            const i=grid(p.x,p.y),k=path[i];
+            if(k<0||k===i)break;
+            advance(p,k%gridWidth*pitch-p.x,Math.floor(k/gridWidth)*pitch-p.y);
+          }
+          if(dist(p,goal)>25||!inSight(p,goal))errors.push('unreachable '+[x,y,goal.x,goal.y,p.x,p.y]);
         }
       }
-      const a=spot(0,360,338), b=spot(0,360,265);
+      for(const [x,y] of [[420,855],[431,599],[493,830],[1119,880],[1014,606],[345,570],[1230,465],[130,780],[1050,445],[1145,812],[655,852],[395,891],[518,904]]){
+        if(legal(0,x,y))errors.push('on prop '+[x,y]);
+      }
+      // Walk through visible doors rather than gaps around the sides.
+      for(const [x,y,end] of [[1276,912,790],[1180,550,465],[588,335,241],[192,510,477],[1360,292,205]]){
+        const p=spot(0,x,y);
+        advance(p,0,end-y);
+        if(!legal(0,x,y)||Math.abs(p.y-end)>.01)errors.push('entrance '+[x,y,p.y]);
+      }
+      if(errors.length)throw Error(errors.join(' / '));
+      const a=spot(0,360,360), b=spot(0,360,287);
       if (inSight(a,b) || sight58(a,b)) throw Error('vision through fence');
       advance(a,0,-73);
       if (a.y<330) throw Error('walk through fence');

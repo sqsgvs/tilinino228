@@ -12,10 +12,10 @@ with sync_playwright() as pw:
     page.goto(url, timeout=90000)
     page.wait_for_selector('#boot.hidden', state='attached')
     page.evaluate("""async () => {
-      await Promise.all([...atlas70.map(img=>img.decode()), items68.decode(), scenes68.decode()]);
+      await Promise.all([sheet72.decode(), ...atlas70.map(img=>img.decode()), items68.decode(), scenes68.decode()]);
       choose68(true);
       terrain.push(buildYard68());
-      if (stairs.length || starts.length !== 10 || errands.length !== 10) throw Error('roster');
+      if (stairs.length || starts.length !== 10 || errands.length !== 16) throw Error('roster');
       const goals = errands.flat().concat([spot(0,...bell)], tunnels[0].map(a=>spot(0,...a)));
       const errors=[];
       const grid=(x,y)=>Math.round(x/pitch)+gridWidth*Math.round(y/pitch);
@@ -145,6 +145,45 @@ with sync_playwright() as pw:
       for(const a of scenery.filter(o=>o.id==='holly')){
         for(const b of scenery.filter(o=>['fence','gate','lamp','wood','bench'].includes(o.id))){
           if(a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y)throw Error('shrub over '+b.id+' at '+[a.x,a.y]);
+        }
+      }
+      // Exercise the new interactions with a known shuffle order. The
+      // production deck is shuffled independently each time a task opens.
+      if(normalizeRules({winter:true,tasks:16}).tasks!==16 ||
+         normalizeRules({winter:false,tasks:16}).tasks!==10)throw Error('task limits');
+      const screen72=document.createElement('canvas');
+      screen72.width=720;screen72.height=600;
+      const paint=screen72.getContext('2d'),randomOrder=shuffled;
+      for(const id of ['bird','mail','mittens','pump','power','grill']){
+        let count=0,game;
+        try{
+          shuffled=list=>list.slice();
+          game=dinerJob72(id,paint,()=>count++);
+        }finally{shuffled=randomOrder}
+        const gesture=(x,y,u=x,v=y)=>{
+          game.press({x,y},count);game.move({x:u,y:v});game.release({x:u,y:v});
+          game.draw(count,performance.now());
+        };
+        game.draw(0,performance.now());
+        if(id==='bird')gesture(359,478);
+        if(id==='mail')gesture(360,452,360,238);
+        if(id==='power')gesture(140,173,580,293);
+        if(id==='pump')gesture(536,207,536,245);
+        if(count)throw Error('false completion '+id);
+        for(let i=0;i<total72[id];i++){
+          if(id==='bird')gesture(148+211*i,478);
+          if(id==='mail')gesture(360,452,148+212*i,238);
+          if(id==='mittens'){gesture(126+156*i,249);gesture(126+156*i,454)}
+          if(id==='power')gesture(140,173+120*i,580,173+120*i);
+          if(id==='pump'){
+            if(i)gesture(536,484,536,207);
+            gesture(536,207,536,484);
+          }
+          if(id==='grill'){
+            await new Promise(resolve=>setTimeout(resolve,630));
+            gesture(157+135*i,255);
+          }
+          if(count!==i+1)throw Error('missed gesture '+id+' '+i);
         }
       }
       choose68(false);
